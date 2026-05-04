@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfterAction — Support</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(160deg, #0a1228 0%, #121e45 45%, #2a3a1d 100%);
+    color: #e8e8f0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    min-height: 100vh;
+    padding: 48px 20px 80px;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 16px;
+    padding: 44px 36px;
+    backdrop-filter: blur(18px);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .brand-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4a03a, #c93a3a);
+    box-shadow: 0 0 14px rgba(212, 160, 58, 0.55);
+  }
+  .brand-name {
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.70);
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #d4a03a, #c93a3a, #6b8e23);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+  .updated {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 28px;
+    margin-bottom: 8px;
+    color: #f4e9d2;
+    letter-spacing: 0.2px;
+  }
+  p {
+    color: rgba(232, 232, 240, 0.86);
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+  details {
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    color: #f4e9d2;
+    list-style: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before {
+    content: "+";
+    color: #d4a03a;
+    font-weight: 700;
+    margin-right: 10px;
+    display: inline-block;
+    width: 14px;
+  }
+  details[open] summary::before { content: "−"; }
+  details p {
+    margin-top: 10px;
+    margin-bottom: 0;
+    color: rgba(232, 232, 240, 0.78);
+    font-size: 14px;
+  }
+  strong { color: #f4e9d2; font-weight: 700; }
+  a {
+    color: #d4a03a;
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(212, 160, 58, 0.5);
+  }
+  a:hover { border-bottom-color: #d4a03a; }
+  .contact {
+    margin-top: 28px;
+    padding: 18px 18px 16px;
+    border-radius: 12px;
+    background: rgba(212, 160, 58, 0.10);
+    border: 1px solid rgba(212, 160, 58, 0.30);
+  }
+  .crisis {
+    margin-top: 24px;
+    padding: 18px 18px 16px;
+    border-radius: 12px;
+    background: rgba(201, 58, 58, 0.10);
+    border: 1px solid rgba(201, 58, 58, 0.30);
+  }
+  .crisis-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #e88;
+    margin-bottom: 4px;
+  }
+  .nav {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex;
+    gap: 18px;
+    font-size: 13px;
+  }
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span class="brand-name">AfterAction</span>
+  </div>
+  <h1>Support &amp; FAQ</h1>
+  <p class="updated">For technical questions, bug reports, and feature requests</p>
+
+  <p>Built by one developer. The fastest way to get help is by email — every message is read by the person who wrote the app.</p>
+
+  <div class="contact">
+    <strong>Email:</strong> <a href="mailto:anulfito1991@gmail.com">anulfito1991@gmail.com</a><br>
+    <span style="font-size: 13px; color: rgba(232, 232, 240, 0.65);">Reply within 1–3 days. Include your iPhone model and iOS version when reporting bugs.</span>
+  </div>
+
+  <h2>Frequently asked</h2>
+
+  <details>
+    <summary>Is AfterAction affiliated with the U.S. Department of Veterans Affairs?</summary>
+    <p>No. AfterAction is independent software. We are not lawyers, doctors, or VA-accredited representatives. The app provides educational information only and does not file claims on your behalf. Always file through VA.gov or work with a VA-accredited Veterans Service Organization (VSO).</p>
+  </details>
+
+  <details>
+    <summary>Where does my data go?</summary>
+    <p>Nowhere. Everything stays on your iPhone. No accounts, no cloud sync, no analytics. Even the AI runs locally using Apple's on-device Foundation Models. See the <a href="privacy.html">Privacy Policy</a> for the full breakdown.</p>
+  </details>
+
+  <details>
+    <summary>Why does the AI feature say "Demo insights — update to iOS 26"?</summary>
+    <p>The on-device AI requires <strong>iOS 26.0 or later</strong>, which provides Apple's Foundation Models framework. On iOS 18–25 the app uses a sample-data demo mode so the rest of the app remains usable. Update your iPhone to iOS 26 (or use a device that supports it) to unlock real AI insights tailored to your service profile.</p>
+  </details>
+
+  <details>
+    <summary>What does the Support Pack actually do?</summary>
+    <p>The Support Pack ($4.99) and Founder tip ($9.99) are <strong>cosmetic only</strong>. They unlock a Supporter (or Founder) ribbon at the front of your dashboard ribbon row. Nothing functional is gated. Both are family-shareable. Buying is a way to back continued development; if you'd rather not, every feature is free.</p>
+  </details>
+
+  <details>
+    <summary>How do I export my journal as a PDF?</summary>
+    <p>Open the <strong>Journal</strong> tab, tap the share icon, choose your date range, and tap <strong>Generate PDF</strong>. The exported file is formatted for VA submission and includes a disclaimer that it was self-reported via AfterAction.</p>
+  </details>
+
+  <details>
+    <summary>How does the Statement 21-4138 auto-draft work?</summary>
+    <p>Open <strong>Learn → Tools → Statement 21-4138 Auto-Draft</strong>, enter the condition you're claiming, choose an evidence window (last 30, 60, 90, 180, or 365 days), and tap Generate. The app pulls entries from your symptom journal, summarizes patterns in VA-aligned language, and presents an editable draft. Read it carefully and edit anything that doesn't match your experience before exporting as a PDF.</p>
+  </details>
+
+  <details>
+    <summary>How do I lock the app with Face ID?</summary>
+    <p>Open <strong>Settings → Security</strong> and toggle on <em>Lock with Face ID</em>. The app will then require Face ID every time it returns from the background. The Veterans Crisis Line button on the lock screen remains tappable even when the app is locked.</p>
+  </details>
+
+  <details>
+    <summary>Can I disable reminders without uninstalling?</summary>
+    <p>Yes. <strong>Settings → Reminders</strong> has a clear off-toggle and a snooze menu (1, 3, 7, or 30 days). Reminders never re-enable themselves silently. We deliberately built this because review feedback on similar apps consistently mentions reminders that won't stop.</p>
+  </details>
+
+  <details>
+    <summary>Will my Service Ribbons disappear if I miss a day?</summary>
+    <p>No. Once earned, ribbons stay for life. Your active streak resets if you miss a day, but your <em>longest</em> streak (and every milestone ribbon you've crossed) is permanent.</p>
+  </details>
+
+  <details>
+    <summary>The PHQ-9 / GAD-7 / PCL-5 / ISI score said I'm in a high-severity band. What do I do?</summary>
+    <p>These are validated screening tools, not diagnoses. A high score is a meaningful signal, not a verdict. Bring the score to your VA or civilian healthcare provider, or a VA-accredited VSO, for clinical evaluation. If you are in crisis, please use the Veterans Crisis Line below.</p>
+  </details>
+
+  <details>
+    <summary>How do I request a refund for the Support Pack?</summary>
+    <p>Refunds for App Store purchases are handled by Apple, not by us. Visit <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a> or contact Apple Support. We don't receive payment information and cannot process refunds directly.</p>
+  </details>
+
+  <details>
+    <summary>What's coming next?</summary>
+    <p>The roadmap on the radar — driven by what veterans tell us in reviews — includes Lock Screen and Home Screen widgets for one-tap logging, alternate app icons for Supporters, Apple Watch quick-log, validated tinnitus questionnaire (THI), Spanish localization, and (carefully) integration with Apple Health Clinical Records. Email if there's a specific feature you'd find helpful.</p>
+  </details>
+
+  <h2>Reporting a bug</h2>
+  <p>When you email about a bug, please include:</p>
+  <p>
+    • iPhone model and iOS version (Settings → General → About)<br>
+    • What you were doing when it happened<br>
+    • What you expected to happen<br>
+    • What actually happened<br>
+    • A screenshot if possible
+  </p>
+
+  <div class="crisis">
+    <div class="crisis-title">If you are in crisis</div>
+    <p style="margin-bottom: 0;">Call the Veterans Crisis Line: dial <strong>988</strong>, then press <strong>1</strong>. Text <strong>838255</strong>. Free, confidential, 24/7. Many responders are veterans themselves.</p>
+  </div>
+
+  <div class="nav">
+    <a href="index.html">← Home</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </div>
+
+  <div class="footer">
+    AfterAction · Built for veterans, by your side
+  </div>
+</div>
+</body>
+</html>

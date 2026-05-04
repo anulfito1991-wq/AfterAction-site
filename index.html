@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfterAction — Vet Symptom Log · Migraine, PACT Act &amp; Claim Prep</title>
+<meta name="description" content="Privacy-first iOS companion for U.S. military veterans. Track symptoms, get on-device AI claim insights, and auto-draft VA Form 21-4138. 100% on-device. No accounts. No ads.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(160deg, #0a1228 0%, #121e45 45%, #2a3a1d 100%);
+    color: #e8e8f0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Subtle ambient particle layer */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 12% 20%, rgba(255,255,255,0.06) 0, transparent 1px),
+      radial-gradient(circle at 67% 73%, rgba(255,255,255,0.05) 0, transparent 1px),
+      radial-gradient(circle at 88% 30%, rgba(255,255,255,0.06) 0, transparent 1px),
+      radial-gradient(circle at 24% 67%, rgba(255,255,255,0.04) 0, transparent 1px),
+      radial-gradient(circle at 50% 90%, rgba(255,255,255,0.06) 0, transparent 1px);
+    z-index: 0;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  /* Header / brand */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4a03a, #c93a3a);
+    box-shadow: 0 0 14px rgba(212, 160, 58, 0.55);
+  }
+  .brand-name {
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.70);
+    text-transform: uppercase;
+  }
+  .topnav {
+    display: flex;
+    gap: 18px;
+    font-size: 13px;
+  }
+  .topnav a {
+    color: rgba(232, 232, 240, 0.65);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px dotted transparent;
+  }
+  .topnav a:hover { color: #d4a03a; border-bottom-color: rgba(212, 160, 58, 0.5); }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 64px 20px 56px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(212, 160, 58, 0.10);
+    border: 1px solid rgba(212, 160, 58, 0.35);
+    color: #d4a03a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #f4e9d2 0%, #d4a03a 50%, #c93a3a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lede {
+    font-size: 19px;
+    color: rgba(232, 232, 240, 0.78);
+    max-width: 580px;
+    margin: 0 auto 36px;
+  }
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cta-primary {
+    background: linear-gradient(135deg, #d4a03a, #c93a3a);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(201, 58, 58, 0.30);
+  }
+  .cta-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px rgba(201, 58, 58, 0.42);
+  }
+  .cta-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f4e9d2;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .cta-secondary:hover { background: rgba(255, 255, 255, 0.10); }
+
+  /* Privacy strip */
+  .privacy-strip {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 12px;
+    color: rgba(232, 232, 240, 0.55);
+    letter-spacing: 0.6px;
+  }
+
+  /* Pillars */
+  .pillars {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 720px) {
+    .pillars { grid-template-columns: 1fr; }
+    h1 { font-size: 40px; }
+    .lede { font-size: 17px; }
+  }
+  .pillar {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 22px 20px;
+  }
+  .pillar-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, rgba(212, 160, 58, 0.20), rgba(201, 58, 58, 0.10));
+    color: #d4a03a;
+    font-weight: 700;
+  }
+  .pillar h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #f4e9d2;
+  }
+  .pillar p {
+    font-size: 13.5px;
+    color: rgba(232, 232, 240, 0.72);
+  }
+
+  /* Feature blocks */
+  .features {
+    margin-top: 64px;
+  }
+  .features h2 {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #d4a03a;
+    margin-bottom: 16px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 720px) {
+    .features-grid { grid-template-columns: 1fr; }
+  }
+  .feature {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .feature-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f4e9d2;
+    margin-bottom: 4px;
+  }
+  .feature-body {
+    font-size: 13px;
+    color: rgba(232, 232, 240, 0.72);
+  }
+
+  /* What we are not */
+  .disclaimer {
+    margin-top: 56px;
+    padding: 24px;
+    border-radius: 14px;
+    background: rgba(201, 58, 58, 0.06);
+    border: 1px solid rgba(201, 58, 58, 0.20);
+  }
+  .disclaimer-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #e88;
+    margin-bottom: 10px;
+  }
+  .disclaimer p {
+    font-size: 14px;
+    color: rgba(232, 232, 240, 0.78);
+    margin-bottom: 8px;
+  }
+  .disclaimer p:last-child { margin-bottom: 0; }
+
+  /* Crisis */
+  .crisis {
+    margin-top: 28px;
+    padding: 20px 22px;
+    border-radius: 12px;
+    background: rgba(212, 160, 58, 0.08);
+    border: 1px solid rgba(212, 160, 58, 0.30);
+  }
+  .crisis-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #d4a03a;
+    margin-bottom: 4px;
+  }
+  .crisis p { font-size: 14px; color: rgba(232, 232, 240, 0.86); }
+
+  /* Footer */
+  .footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.40);
+    font-size: 12px;
+  }
+  .footer a {
+    color: rgba(232, 232, 240, 0.55);
+    text-decoration: none;
+    margin: 0 10px;
+    border-bottom: 1px dotted transparent;
+  }
+  .footer a:hover { color: #d4a03a; border-bottom-color: rgba(212, 160, 58, 0.4); }
+  .footer-tag {
+    margin-top: 14px;
+    color: rgba(255, 255, 255, 0.30);
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">AfterAction</span>
+    </div>
+    <nav class="topnav">
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <span class="badge">Privacy-first · Built for veterans</span>
+    <h1>Track your symptoms. Build your evidence. File smarter.</h1>
+    <p class="lede">AfterAction is a privacy-first iOS companion for U.S. military veterans. Log migraines and symptoms, get on-device AI claim insights, and auto-draft your VA Form 21-4138 — all without ever sending your data to a server.</p>
+
+    <div class="cta-row">
+      <a class="cta cta-primary" href="#download">Coming soon to the App Store</a>
+      <a class="cta cta-secondary" href="support.html">Read the FAQ</a>
+    </div>
+
+    <div class="privacy-strip">100% ON-DEVICE · NO ACCOUNTS · NO ADS · NO ANALYTICS</div>
+  </section>
+
+  <section class="pillars">
+    <div class="pillar">
+      <div class="pillar-icon">1</div>
+      <h3>Track</h3>
+      <p>Detailed migraine logging — prostration, frequency, head-map pain locations, missed work — plus a general symptom journal with photos and voice notes.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">2</div>
+      <h3>Research</h3>
+      <p>On-device AI suggests claim categories worth researching based on your MOS, deployments, and symptom history. PACT Act, Agent Orange, Camp Lejeune & Gulf War presumptive matching.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">3</div>
+      <h3>Prepare</h3>
+      <p>Auto-draft VA Form 21-4138 from your journal entries. Generate a buddy statement template (21-10210). Calculate combined ratings with the bilateral factor and SMC-K.</p>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>What's inside</h2>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-title">21-4138 Auto-Draft</div>
+        <div class="feature-body">Generates a Statement in Support of Claim from your journal. Editable. VA-aligned language.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-title">VA Math Calculator</div>
+        <div class="feature-body">Combined rating with the bilateral factor and SMC-K. 2025 monthly compensation table built in.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-title">Service Ribbons</div>
+        <div class="feature-body">Earn ribbons at 7, 14, 30, 60, 100, 365-day journaling milestones. Earned for life — they stay if your streak resets.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-title">C&amp;P Exam Prep</div>
+        <div class="feature-body">What examiners ask, what NOT to say, VA-aligned vocabulary, and what to bring for six common claim categories.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-title">Validated Screenings</div>
+        <div class="feature-body">PHQ-9 (depression), GAD-7 (anxiety), ISI (insomnia), PCL-5 (PTSD). Public-domain. Trended over time.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-title">Migraine Head-Map</div>
+        <div class="feature-body">Tappable head silhouette (front + back) for marking pain locations across episodes.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-title">Apple Health Integration</div>
+        <div class="feature-body">Optional sleep and resting heart-rate context for your dashboard. Read-only. On-device only.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-title">Siri Shortcuts</div>
+        <div class="feature-body">"Hey Siri, log a migraine" opens AfterAction with a pre-filled new entry — fastest path during an active episode.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <div class="disclaimer-title">Important</div>
+    <p>AfterAction is <strong style="color: #f4e9d2;">not affiliated with the U.S. Department of Veterans Affairs</strong>. We are not lawyers, doctors, or VA-accredited representatives.</p>
+    <p>The app provides educational information only. It does not file claims. It does not give legal or medical advice. Always file claims through VA.gov or with a VA-accredited Veterans Service Organization.</p>
+  </div>
+
+  <div class="crisis">
+    <div class="crisis-title">Veterans Crisis Line</div>
+    <p>If you or a fellow veteran are in crisis: dial <strong style="color: #f4e9d2;">988, press 1</strong>. Text <strong style="color: #f4e9d2;">838255</strong>. Free, confidential, 24/7.</p>
+  </div>
+
+  <div class="footer">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="support.html">Support</a>
+    <a href="mailto:anulfito1991@gmail.com">Contact</a>
+    <div class="footer-tag">AfterAction · Built for veterans, by your side · © 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
